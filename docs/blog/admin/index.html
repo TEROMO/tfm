@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Новости — управление</title>
   <link rel="stylesheet" href="./admin.css">
-  <script type="module" src="../../assets/admin-CaEeCyyE.js"></script>
+  <script type="module" src="../../assets/admin-kQBfp7EK.js"></script>
 </head>
 <body>
   <div id="notice" role="status" aria-live="polite" hidden></div>
@@ -24,6 +24,24 @@
         <p id="auth-error" class="error-message" role="alert" hidden></p>
         <button id="auth-submit" class="button primary" type="submit">Войти →</button>
       </form>
+      <button id="forgot-password" class="text-button recovery-link" type="button" hidden>Забыли пароль?</button>
+      <div id="recovery-view" hidden>
+        <p class="field-hint">Код придёт на привязанную почту владельца. После смены пароля все предыдущие входы будут завершены.</p>
+        <form id="recovery-request-form">
+          <button id="recovery-send" class="button primary full-width" type="submit">Отправить код →</button>
+        </form>
+        <p id="recovery-info" class="field-hint" role="status" hidden></p>
+        <form id="recovery-confirm-form" hidden>
+          <label>Код из письма<input id="recovery-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" minlength="8" maxlength="8" required></label>
+          <label>Новый пароль<input id="recovery-password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required><span class="field-hint">Не меньше 12 символов.</span></label>
+          <label>Повторите новый пароль<input id="recovery-confirm-password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+          <label class="checkbox-label"><input id="recovery-show-password" type="checkbox">Показать пароль</label>
+          <button id="recovery-save" class="button primary full-width" type="submit">Сменить пароль →</button>
+          <button id="recovery-resend" class="text-button recovery-link" type="button">Отправить код повторно</button>
+        </form>
+        <p id="recovery-error" class="error-message" role="alert" hidden></p>
+        <button id="recovery-back" class="text-button recovery-link" type="button">← Вернуться ко входу</button>
+      </div>
       <p id="auth-hint" class="small muted">Доступ есть только у владельца сайта.</p>
     </div>
   </section>

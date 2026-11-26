@@ -1,18 +1,18 @@
 {
-  "_seo-D6sLbW-D.js": {
-    "file": "assets/seo-D6sLbW-D.js",
+  "_seo-BAy4xDlp.js": {
+    "file": "assets/seo-BAy4xDlp.js",
     "name": "seo"
   },
   "index.html": {
-    "file": "assets/site-HeYhTDM5.js",
+    "file": "assets/site-C61CpPLc.js",
     "name": "site",
     "src": "index.html",
     "isEntry": true,
     "imports": [
-      "_seo-D6sLbW-D.js"
+      "_seo-BAy4xDlp.js"
     ],
     "css": [
-      "assets/site-CaLwxB94.css"
+      "assets/site-pgxwznSC.css"
     ],
     "assets": [
       "assets/background-cover-desktop-DNTUnc2l-DNTUnc2l.jpg",
@@ -34,12 +34,12 @@
     ]
   },
   "src/admin/admin.js": {
-    "file": "assets/admin-CaEeCyyE.js",
+    "file": "assets/admin-kQBfp7EK.js",
     "name": "admin",
     "src": "src/admin/admin.js",
     "isEntry": true,
     "imports": [
-      "_seo-D6sLbW-D.js"
+      "_seo-BAy4xDlp.js"
     ]
   },
   "src/fonts/Bounded-Bold.woff": {
