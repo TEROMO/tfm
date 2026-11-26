@@ -12,6 +12,9 @@ let thumbnail = '';
 let filter = 'all';
 let dirty = false;
 let setup = false;
+let recoveryAvailable = false;
+let recoveryId = '';
+let recoveryRetryAt = 0;
 let rich = null;
 let photoSelection;
 let setupToken = new URLSearchParams(location.hash.slice(1)).get('setup') ?? '';
@@ -41,6 +44,11 @@ function showAuth(needsSetup) {
   $('app').hidden = true;
   $('auth').hidden = false;
   setup = needsSetup && !!setupToken;
+  $('auth-form').hidden = false; $('recovery-view').hidden = true;
+  $('forgot-password').hidden = !recoveryAvailable || needsSetup;
+  $('auth-hint').hidden = false;
+  $('recovery-confirm-form').reset(); recoveryId = '';
+  $('recovery-password').type = 'password'; $('recovery-confirm-password').type = 'password';
   $('auth-title').textContent = setup ? 'Создайте пароль' : 'Вход в админку';
   $('auth-description').textContent = setup ? 'Придумайте пароль для управления новостями. Логин — admin.' : 'Здесь можно добавлять и изменять новости сайта.';
   $('username-label').hidden = setup;
@@ -264,6 +272,45 @@ $('auth-form').onsubmit = async event => {
   finally { $('auth-submit').disabled = false; }
 };
 $('show-password').onchange = () => { const type = $('show-password').checked ? 'text' : 'password'; $('password').type = type; $('confirm-password').type = type; };
+$('forgot-password').onclick = () => {
+  $('auth-form').hidden = true; $('forgot-password').hidden = true; $('auth-hint').hidden = true;
+  $('recovery-view').hidden = false; $('recovery-request-form').hidden = false; $('recovery-confirm-form').hidden = true;
+  $('auth-title').textContent = 'Восстановить пароль';
+  $('auth-description').textContent = 'Получите код на почту и задайте новый пароль.';
+  $('recovery-info').hidden = true; error('recovery-error'); $('recovery-send').focus();
+};
+async function requestRecovery() {
+  error('recovery-error');
+  if (Date.now() < recoveryRetryAt) return error('recovery-error', 'Повторная отправка доступна через минуту после предыдущего запроса.');
+  $('recovery-send').disabled = true; $('recovery-resend').disabled = true; $('recovery-back').disabled = true;
+  try {
+    const result = await api('/recovery/request', {method:'POST',data:{}});
+    recoveryId = result.requestId; recoveryRetryAt = Date.now() + result.retryAfter * 1000;
+    $('recovery-code').value = '';
+    $('recovery-request-form').hidden = true; $('recovery-confirm-form').hidden = false;
+    $('recovery-info').textContent = 'Код отправлен на привязанную почту. Он действует 10 минут. Если письма нет, проверьте «Спам».';
+    $('recovery-info').hidden = false; $('recovery-code').focus();
+  } catch (reason) { error('recovery-error',reason.message); }
+  finally { $('recovery-send').disabled = false; $('recovery-resend').disabled = false; $('recovery-back').disabled = false; }
+}
+$('recovery-request-form').onsubmit = event => {event.preventDefault();requestRecovery();};
+$('recovery-resend').onclick = requestRecovery;
+$('recovery-back').onclick = () => showAuth(false);
+$('recovery-show-password').onchange = () => {
+  const type = $('recovery-show-password').checked ? 'text' : 'password';
+  $('recovery-password').type = type; $('recovery-confirm-password').type = type;
+};
+$('recovery-confirm-form').onsubmit = async event => {
+  event.preventDefault();error('recovery-error');
+  if ($('recovery-password').value !== $('recovery-confirm-password').value) return error('recovery-error','Пароли не совпадают.');
+  $('recovery-save').disabled = true; $('recovery-resend').disabled = true; $('recovery-back').disabled = true;
+  try {
+    await api('/recovery/confirm',{method:'POST',data:{requestId:recoveryId,code:$('recovery-code').value.trim(),password:$('recovery-password').value,confirmPassword:$('recovery-confirm-password').value}});
+    csrf = ''; $('password').value = ''; $('confirm-password').value = ''; showAuth(false);
+    $('auth-hint').textContent = 'Пароль изменён. Войдите с новым паролем.'; $('password').focus();
+  } catch (reason) { error('recovery-error',reason.message); }
+  finally { $('recovery-save').disabled = false; $('recovery-resend').disabled = false; $('recovery-back').disabled = false; }
+};
 $('logout').onclick = async () => {
   if (dirty && !confirm('Выйти без сохранения изменений?')) return;
   try { await api('/logout', { method:'POST', data:{} }); csrf = ''; dirty = false; current = null; $('editor-view').hidden = true; $('list-view').hidden = false; showAuth(false); }
@@ -280,6 +327,7 @@ window.addEventListener('beforeunload', event => { if (dirty) { event.preventDef
 (async () => {
   try {
     const status = await api('/session');
+    recoveryAvailable = status.recoveryAvailable === true;
     if (status.authenticated) { csrf = status.csrf; $('auth').hidden = true; $('app').hidden = false; await loadPosts(); }
     else showAuth(status.setupRequired);
   } catch (reason) { error('auth-error', 'Сервер недоступен. Запустите сайт через start-site.bat и откройте админку снова.'); $('auth-submit').disabled = true; }

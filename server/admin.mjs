@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { atomicWrite, createStore } from './store.mjs';
+import { createLeadHandler } from './leads.mjs';
+import { createRecovery } from './recovery.mjs';
 
 const deriveKey = promisify(scrypt);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -15,8 +17,11 @@ const equals = (a, b) => typeof a === 'string' && typeof b === 'string' && Buffe
 const fail = (message, status = 400) => { throw Object.assign(new Error(message), { status }); };
 
 export function createAdminServer(options = {}) {
+  const leadHandler = createLeadHandler({ send: options.sendLead, origin: options.publicOrigin ?? process.env.PUBLIC_ORIGIN,
+    trustProxy: process.env.TRUST_PROXY === 'true' });
   const siteRoot = options.siteRoot ?? process.env.SITE_ROOT ?? path.join(root, 'docs');
   const authFile = options.authFile ?? process.env.ADMIN_AUTH_FILE ?? path.join(root, 'data/admin.json');
+  const recovery = createRecovery({send: options.sendRecovery, stateFile:authFile+'.recovery-rate.json', now:options.recoveryNow});
   const store = createStore({
     dataDir: options.dataDir ?? process.env.BLOG_DATA_DIR ?? path.join(root, 'data/blog'),
     publicRoots: options.publicRoots ?? (process.env.SITE_ROOT ? [siteRoot] : [path.join(root, 'public'), path.join(root, 'docs'), path.join(root, 'dist')]),
@@ -61,9 +66,9 @@ export function createAdminServer(options = {}) {
     }
     return Buffer.concat(chunks);
   }
-  async function readJson(req) {
+  async function readJson(req, limit) {
     if (!req.headers['content-type']?.startsWith('application/json')) fail('Неверный формат запроса.', 415);
-    const bytes = await readBody(req);
+    const bytes = await readBody(req, limit);
     try {
       const value = JSON.parse(bytes.toString());
       if (!value || Array.isArray(value) || typeof value !== 'object') fail('Неверный формат данных.');
@@ -76,17 +81,37 @@ export function createAdminServer(options = {}) {
     try {
       const requestedURL = new URL(req.url, 'http://localhost');
       const pathname = requestedURL.pathname;
+      if (pathname === '/api/leads') return respond(res, 200, await leadHandler(req, res));
       if (pathname === API || pathname.startsWith(API + '/')) {
         const route = pathname.slice(API.length);
         const method = req.method;
         if (!['GET','POST','PUT','DELETE'].includes(method)) fail('Метод недоступен.', 405);
         if (method !== 'GET' && req.headers.origin) {
-          const expected = process.env.PUBLIC_ORIGIN || `${secureCookie ? 'https' : 'http'}://${req.headers.host}`;
+          const expected = options.publicOrigin || process.env.PUBLIC_ORIGIN || `${secureCookie ? 'https' : 'http'}://${req.headers.host}`;
           if (req.headers.origin !== expected) fail('Запрос с другого сайта запрещён.', 403);
         }
         if (method === 'GET' && route === '/session') {
           const current = session(req);
-          return respond(res, 200, current ? { authenticated:true, csrf:current.csrf } : { authenticated:false, setupRequired:!auth });
+          return respond(res, 200, current ? { authenticated:true, csrf:current.csrf, recoveryAvailable:recovery.available } : { authenticated:false, setupRequired:!auth, recoveryAvailable:!!auth && recovery.available });
+        }
+        if (method === 'POST' && ['/recovery/request','/recovery/confirm'].includes(route)) {
+          const expected = options.publicOrigin || process.env.PUBLIC_ORIGIN || `${secureCookie ? 'https' : 'http'}://${req.headers.host}`;
+          if (req.headers.origin !== expected) fail('Запрос с другого сайта запрещён.',403);
+          if (!auth || !recovery.available) fail('Восстановление по почте пока не настроено.',503);
+          const ip = String(process.env.TRUST_PROXY === 'true' ? req.headers['x-real-ip'] ?? req.socket.remoteAddress : req.socket.remoteAddress);
+          const input = await readJson(req,4096);
+          if (route === '/recovery/request') return respond(res,200,await recovery.request(ip));
+          if (typeof input.password !== 'string' || input.password.length < 12 || input.password.length > 256) fail('Пароль должен содержать от 12 до 256 символов.');
+          if (input.confirmPassword !== input.password) fail('Пароли не совпадают.');
+          recovery.consume(ip,input.requestId,input.code);
+          const salt=randomBytes(16).toString('hex');
+          const hash=Buffer.from(await deriveKey(input.password,salt,64)).toString('hex');
+          const nextAuth={...auth,salt,hash};
+          atomicWrite(authFile,JSON.stringify(nextAuth,null,2)+'\n');
+          auth=nextAuth;sessions.clear();attempts.clear();
+          res.setHeader('Set-Cookie',`tfm_admin=; HttpOnly; SameSite=Strict; Path=/blog/admin/; Max-Age=0${secureCookie ? '; Secure' : ''}`);
+          await recovery.notifyChanged();
+          return respond(res,200,{ok:true});
         }
         if (method === 'POST' && route === '/setup') {
           const input = await readJson(req);

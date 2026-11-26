@@ -3,112 +3,18 @@ import * as E from "react"
 import * as D from "react/jsx-runtime"
 import { LatestNews, BlogPage, ArticlePage } from "../blog/Blog"
 import { SiteArrow as j, PrimaryButton as M, ArrowLink as de } from "./controls"
-const _ =
-    `` +
-    new URL(
-      "../imports/site/background-cover-desktop-DNTUnc2l.jpg",
-      import.meta.url,
-    ).href,
-  v =
-    `` +
-    new URL(
-      "../imports/site/background-cover-mobile-Cv-lfD9Z.jpg",
-      import.meta.url,
-    ).href,
-  y =
-    `` +
-    new URL(
-      "../imports/site/product-hero-bags-B1SK9gj-.jpg",
-      import.meta.url,
-    ).href,
-  b =
-    `` +
-    new URL(
-      "../imports/site/product-hero-clothing-DVbHAG4v.jpg",
-      import.meta.url,
-    ).href,
-  x =
-    `` +
-    new URL(
-      "../imports/site/product-hero-headwear-klclEZr6.jpg",
-      import.meta.url,
-    ).href,
-  S =
-    `` +
-    new URL(
-      "../imports/site/product-hero-outerwear-Dqq8Y6Bd.jpg",
-      import.meta.url,
-    ).href,
-  C =
-    `` +
-    new URL(
-      "../imports/site/product-hero-accessories-CNIYJc9t.jpg",
-      import.meta.url,
-    ).href,
-  w =
-    `` +
-    new URL(
-      "../imports/site/5a6a096f-5f18-4bf8-9f48-da9fea077525-SgFsqqu4.png",
-      import.meta.url,
-    ).href,
-  ee =
-    `` +
-    new URL(
-      "../imports/site/fdf6f186-03d0-435e-bb3d-b8b3c6b7be01-BjpBrOl8.png",
-      import.meta.url,
-    ).href,
-  te =
-    `` +
-    new URL(
-      "../imports/site/ada85d98-daea-4212-93b9-2e814c1fec75-BJjMHUrk.png",
-      import.meta.url,
-    ).href,
-  ne =
-    `` +
-    new URL(
-      "../imports/site/cbfe227f-fc8f-4ac8-befc-f7eb47e611fa-si-RAq-H.png",
-      import.meta.url,
-    ).href,
-  T =
-    `` +
-    new URL(
-      "../imports/site/ef5d2cc1-0b55-48c0-9c17-382810fbc085-CdjIm-oF.png",
-      import.meta.url,
-    ).href,
-  re =
-    `` +
-    new URL(
-      "../imports/site/498280d0-b8f6-43d2-9662-1c8cb3ff084a-BK8cifce.png",
-      import.meta.url,
-    ).href,
-  ie =
-    `` +
-    new URL(
-      "../imports/site/737c6879-b26d-475b-8506-a6757398437d-CsTOUKM2.png",
-      import.meta.url,
-    ).href,
-  ae =
-    `` +
-    new URL(
-      "../imports/site/a911091f-f394-4f0d-a3b6-eecfe0bedebb-C_l190RJ.png",
-      import.meta.url,
-    ).href,
-  oe = `data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M3%205H21V7H3V5ZM3%2011H21V13H3V11ZM3%2017H21V19H3V17Z'%20fill='black'/%3e%3c/svg%3e`
-const O = (e, t = 900, n = 1100) =>
-    `https://images.unsplash.com/photo-${e}?w=${t}&h=${n}&fit=crop&auto=format`,
-  k = {
-    hoodie: `1614214191247-5b2d3a734f1b`,
-    cap: `1620365093928-c0e4dcdcad5d`,
-    tote: `1578237493287-8d4d2b03591a`,
-    toteCaps: `1770017863938-237bd953a6e6`,
-    tote2: `1572196284554-4e321b0e7e0b`,
-    tee: `1589884047253-28d52f2891e7`,
-    embroidery: `1772351720165-d9218e428cf0`,
-    embroidery2: `1772351721250-58367a2aecba`,
-    fabric: `1695666995983-3eb031a3f370`,
-    shoesTote: `1718724403139-ca810fd1fe94`,
-  },
-  le = [
+import { useLeadRequest } from "./lead-request"
+import CookieNotice from "./CookieNotice"
+import { factoryMedia as media, productMedia } from "./client-media"
+import { ClientPortfolio } from "./ClientPortfolio"
+const _ = media.production, v = media.production,
+  y = media.bag, b = media["tee-black"], x = media.cap,
+  S = media.jacket, C = media.patch, w = media.cap,
+  ee = media.hoodie, te = media["tee-front"], ne = media.hat,
+  T = media.jacket, re = media.bag, ie = media.patch, ae = media.patch
+const oe = `data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M3%205H21V7H3V5ZM3%2011H21V13H3V11ZM3%2017H21V19H3V17Z'%20fill='black'/%3e%3c/svg%3e`
+
+const le = [
     {
       title: `Рюкзаки и сумки`,
       items: [`Рюкзаки`, `Шопперы`, `Поясные сумки`, `Дорожные сумки`],
@@ -221,10 +127,10 @@ function pe({ innerPage: e = !1, rootPrefix: t, forceSolid: n = !1 }) {
             }),
             (0, D.jsx)(`span`, {
               className: `absolute left-1/2 -translate-x-1/2 opacity-70`,
-              children: `Производим брендированные вещи с 2009 года`,
+              children: `Вышивка и мерч с 2009 года`,
             }),
             (0, D.jsx)(`a`, {
-              href: `#contacts`,
+              href: `${i}#contacts`,
               className: `opacity-70 transition-opacity hover:opacity-100`,
               children: `Контакты`,
             }),
@@ -574,7 +480,7 @@ function me() {
           }),
           (0, D.jsx)(`p`, {
             className: `mt-5 max-w-lg text-[16px] leading-[1.45] text-paper/70 min-[480px]:mt-7 min-[480px]:leading-relaxed`,
-            children: `Тюменская фабрика мерча — производство брендированной продукции под ключ с 2009 года. Вышивка, печать, текстиль, аксессуары и кастомизация.`,
+            children: `Подберём готовые вещи и нанесём ваш логотип. Если нужного изделия нет — создадим его на заказ. Текстиль, вышивка, печать и мерч под ключ. Тираж — от 10 штук.`,
           }),
           (0, D.jsxs)(`div`, {
             className: `mt-8 flex flex-col items-start gap-8`,
@@ -632,8 +538,8 @@ function he({ items: e }) {
 function ge() {
   return (0, D.jsx)(he, {
     items: [
-      [`16 лет`, `На рынке`],
-      [`от 1 шт`, `Минимальный тираж`],
+      [`с 2009`, `Работаем с мерчем`],
+      [`от 10 шт`, `Минимальный тираж`],
       [`под ключ`, `От идеи до доставки`],
       [`по РФ`, `Доставка`],
     ],
@@ -647,14 +553,14 @@ function _e() {
         children: [
           (0, D.jsxs)(`div`, {
             children: [
-              (0, D.jsx)(A, { children: `Направления производства` }),
+              (0, D.jsx)(A, { children: `Мерч под вашу задачу` }),
               (0, D.jsx)(`div`, {
                 className: `mt-6 font-heading text-[1.375rem] font-black uppercase tracking-[-1px] sm:mt-2 sm:text-[1.6875rem] md:text-[2.0625rem]`,
-                children: `Что мы изготавливаем`,
+                children: `Что можно заказать`,
               }),
             ],
           }),
-          (0, D.jsx)(de, { children: `Все возможности` }),
+          (0, D.jsx)(de, { href: `#assortment`, children: `Все возможности` }),
         ],
       }),
       (0, D.jsx)(`div`, {
@@ -664,7 +570,7 @@ function _e() {
           [`Худи`, ee],
           [`Футболки`, te],
           [`Шапки`, ne],
-          [`Флис`, T],
+          [`Куртки`, T],
           [`Сумки`, re],
           [`Аксессуары`, ie],
           [`Нашивки`, ae],
@@ -672,7 +578,7 @@ function _e() {
           (0, D.jsxs)(
             `a`,
             {
-              href: `#`,
+              href: ue(``, e === `Сумки` ? `Рюкзаки` : e === `Аксессуары` ? `Нашивки` : e),
               className: `group flex min-w-0 flex-col items-center gap-4 border-b border-r border-line bg-paper px-5 py-8 sm:px-8 lg:px-4`,
               children: [
                 (0, D.jsx)(`div`, {
@@ -705,121 +611,7 @@ function _e() {
   })
 }
 function ve() {
-  let e = [
-    [`Siberia Team`, `Корпоративная коллекция`, k.hoodie],
-    [`Ямал`, `Мерч для события`, k.tee],
-    [`Технопарк`, `Коллекция для сотрудников`, k.tote2],
-  ]
-  return (0, D.jsx)(`section`, {
-    children: (0, D.jsxs)(`div`, {
-      className: `mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-[0.8fr_1.2fr]`,
-      children: [
-        (0, D.jsx)(`div`, {
-          className: `px-5 sm:px-8 py-14 lg:py-20`,
-          children: (0, D.jsxs)(`div`, {
-            className: `xl:sticky xl:top-[144px]`,
-            children: [
-              (0, D.jsx)(A, { children: `Наши работы` }),
-              (0, D.jsxs)(`h2`, {
-                className: `mt-6 font-heading uppercase tracking-[-1px]`,
-                children: [
-                  `Бренды,`,
-                  (0, D.jsx)(`br`, {}),
-                  `которые`,
-                  (0, D.jsx)(`br`, {}),
-                  `движутся`,
-                  (0, D.jsx)(`br`, {}),
-                  `вперёд`,
-                ],
-              }),
-              (0, D.jsx)(`p`, {
-                className: `mt-7 max-w-md text-[16px] leading-relaxed text-ink/75`,
-                children: `Реальные проекты для компаний, команд и событий. Мерч, который становится частью бренда.`,
-              }),
-              (0, D.jsx)(`div`, {
-                className: `mt-8`,
-                children: (0, D.jsx)(de, {
-                  href: `cases/`,
-                  children: `Все кейсы`,
-                }),
-              }),
-            ],
-          }),
-        }),
-        (0, D.jsxs)(`div`, {
-          className: `grid grid-cols-1 border-l border-t border-line sm:grid-cols-2`,
-          children: [
-            e.map(([e, t, n], r) =>
-              (0, D.jsxs)(
-                `a`,
-                {
-                  href: `#`,
-                  className: `group relative min-w-0 overflow-hidden border-b border-r border-line`,
-                  children: [
-                    (0, D.jsx)(`div`, {
-                      className: `aspect-[4/5] overflow-hidden bg-neutral-200`,
-                      children: (0, D.jsx)(`img`, {
-                        src: O(n, 700, 850),
-                        alt: `${e} — ${t}`,
-                        className: `h-full w-full object-cover transition-transform duration-500 group-hover:scale-105`,
-                      }),
-                    }),
-                    (0, D.jsxs)(`div`, {
-                      className: `flex items-start justify-between p-5 sm:p-8 lg:p-5`,
-                      children: [
-                        (0, D.jsxs)(`div`, {
-                          children: [
-                            (0, D.jsx)(`div`, {
-                              className: `min-w-0 break-words font-heading text-[0.875rem] font-extrabold uppercase tracking-tight sm:text-[1.0625rem]`,
-                              children: e,
-                            }),
-                            (0, D.jsx)(`div`, {
-                              className: `mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-ash`,
-                              children: t,
-                            }),
-                          ],
-                        }),
-                        (0, D.jsxs)(`span`, {
-                          className: `mt-1 font-mono text-[11px] text-ash`,
-                          children: [`0`, r + 1],
-                        }),
-                      ],
-                    }),
-                  ],
-                },
-                e,
-              ),
-            ),
-            (0, D.jsxs)(`a`, {
-              href: `#lead`,
-              "data-quiz-open": !0,
-              className: `group flex min-h-[400px] flex-col justify-between border-b border-r border-line bg-acid p-5 text-ink sm:p-8 lg:p-7 sm:min-h-0`,
-              children: [
-                (0, D.jsx)(`span`, {
-                  className: `font-mono text-[11px] uppercase tracking-[0.2em]`,
-                  children: `Свободный слот`,
-                }),
-                (0, D.jsxs)(`div`, {
-                  className: `heading-size-blog mt-3 mb-5 font-heading font-black uppercase leading-[0.92] tracking-[-1px] sm:mt-0 sm:mb-0`,
-                  children: [`Ваш проект`, (0, D.jsx)(`br`, {}), `здесь?`],
-                }),
-                (0, D.jsxs)(`span`, {
-                  className: `flex items-center gap-3 font-display font-extrabold uppercase tracking-tight`,
-                  children: [
-                    `Обсудить`,
-                    (0, D.jsx)(`span`, {
-                      className: `grid h-10 w-10 place-items-center rounded-full border-2 border-ink transition-transform group-hover:translate-x-1`,
-                      children: (0, D.jsx)(j, { className: `h-4 w-4` }),
-                    }),
-                  ],
-                }),
-              ],
-            }),
-          ],
-        }),
-      ],
-    }),
-  })
+  return <ClientPortfolio teaser />
 }
 function ye({ i: e }) {
   let t = [
@@ -911,7 +703,7 @@ function be({ noTopPadding: e = !1 }) {
           children: [
             [`Своё производство`, `Полный контроль качества на всех этапах.`],
             [
-              `От 1 штуки`,
+              `От 10 штук`,
               `Работаем как с небольшими партиями, так и с крупными тиражами.`,
             ],
             [`Срочные заказы`, `Помогаем реализовать проект в сжатые сроки.`],
@@ -921,8 +713,8 @@ function be({ noTopPadding: e = !1 }) {
             ],
             [`Доставка по России`, `Отправляем готовые заказы по всей стране.`],
             [
-              `16 лет экспертизы`,
-              `Работаем с корпоративным мерчем с 2009 года.`,
+              `Опыт с 2009 года`,
+              `От машинной вышивки к мерчу под ключ.`,
             ],
           ].map(([e, t], r) =>
             (0, D.jsxs)(
@@ -969,6 +761,7 @@ function be({ noTopPadding: e = !1 }) {
   )
 }
 function xe({ onSubmit: e, innerPage: t = !1 }) {
+  const request = useLeadRequest()
   return (0, D.jsx)(`section`, {
     id: `lead`,
     children: (0, D.jsxs)(`div`, {
@@ -995,7 +788,10 @@ function xe({ onSubmit: e, innerPage: t = !1 }) {
             (0, D.jsxs)(`form`, {
               className: `mt-9 max-w-lg`,
               onSubmit: (t) => {
-                t.preventDefault(), e()
+                t.preventDefault()
+                const form = t.currentTarget
+                const values = new FormData(form)
+                request.submit(form, 'lead', Object.fromEntries(['name', 'contact', 'message'].map(key => [key, values.get(key)])), () => { form.reset(); e() })
               },
               children: [
                 (0, D.jsxs)(`div`, {
@@ -1011,6 +807,7 @@ function xe({ onSubmit: e, innerPage: t = !1 }) {
                         (0, D.jsx)(`input`, {
                           required: !0,
                           placeholder: `Ваше имя`,
+                          name: `name`, maxLength: 120,
                           className: `block w-full bg-paper px-4 py-4 text-[15px] outline-none placeholder:text-ash focus:bg-acid/15`,
                         }),
                       ],
@@ -1025,6 +822,7 @@ function xe({ onSubmit: e, innerPage: t = !1 }) {
                         (0, D.jsx)(`input`, {
                           required: !0,
                           placeholder: `Телефон / Telegram / WhatsApp`,
+                          name: `contact`, maxLength: 200,
                           className: `block w-full bg-paper px-4 py-4 text-[15px] outline-none placeholder:text-ash focus:bg-acid/15`,
                         }),
                       ],
@@ -1040,27 +838,27 @@ function xe({ onSubmit: e, innerPage: t = !1 }) {
                           required: !0,
                           rows: 3,
                           placeholder: `Ваша задача`,
+                          name: `message`, maxLength: 5000,
                           className: `block w-full resize-none bg-paper px-4 py-4 text-[15px] outline-none placeholder:text-ash focus:bg-acid/15`,
                         }),
                       ],
                     }),
                   ],
                 }),
+                (0, D.jsx)(`input`, { name: `website`, tabIndex: -1, autoComplete: `off`, className: `hidden`, "aria-hidden": true }),
+                (0, D.jsxs)(`label`, {
+                  className: `mt-5 flex items-start gap-3 text-[13px] leading-relaxed text-ash`,
+                  children: [
+                    (0, D.jsx)(`input`, { type: `checkbox`, name: `consent`, required: true, className: `mt-1 accent-[#0b0b0b]` }),
+                    (0, D.jsxs)(`span`, { children: [`Согласен на обработку указанных данных для ответа на заявку. `,
+                      (0, D.jsx)(`a`, { href: `/privacy/`, target: `_blank`, rel: `noopener noreferrer`, className: `underline`, children: `Политика конфиденциальности` })] }),
+                  ],
+                }),
+                request.error && (0, D.jsx)(`p`, { role: `alert`, className: `mt-4 text-[14px] text-red-700`, children: request.error }),
                 (0, D.jsx)(M, {
                   className: `mt-6 w-full justify-center sm:w-auto sm:justify-start`,
-                  children: `Получить примеры`,
-                }),
-                (0, D.jsxs)(`p`, {
-                  className: `mt-4 max-w-sm font-mono text-[14px] leading-relaxed text-ash`,
-                  children: [
-                    `Нажимая на кнопку, вы соглашаетесь с`,
-                    ` `,
-                    (0, D.jsx)(`a`, {
-                      href: t ? `../privacy/` : `privacy/`,
-                      className: `underline underline-offset-2 transition-colors hover:text-ink`,
-                      children: `политикой конфиденциальности`,
-                    }),
-                  ],
+                  type: `submit`, disabled: request.pending,
+                  children: request.pending ? `Отправляем…` : `Получить примеры`,
                 }),
               ],
             }),
@@ -1070,7 +868,7 @@ function xe({ onSubmit: e, innerPage: t = !1 }) {
           className: `relative min-h-[440px] bg-coal`,
           children: [
             (0, D.jsx)(`img`, {
-              src: O(k.embroidery2, 900, 1100),
+              src: media["embroidery-detail"],
               alt: `Брендированный текстиль на производстве`,
               className: `h-full w-full object-cover opacity-80`,
             }),
@@ -1110,12 +908,12 @@ function Se() {
                   `Какой мерч`,
                   (0, D.jsx)(`br`, { className: `hidden min-[480px]:block` }),
                   ` `,
-                  `мы изготавливаем`,
+                  `можно заказать`,
                 ],
               }),
             ],
           }),
-          (0, D.jsx)(de, { children: `Перейти в каталог` }),
+          (0, D.jsx)(de, { href: ue(``, `Футболки`), children: `Подобрать изделие` }),
         ],
       }),
       (0, D.jsx)(`div`, {
@@ -1160,13 +958,13 @@ function Se() {
 }
 function Ce() {
   let e = [
-      [`DTF`, `Плёночный перенос`],
+      [`ДТФ / Флекс`, `Полноцветная печать и плёночное нанесение`],
       [`DTG`, `Прямая печать по ткани`],
       [`UV DTF`, `УФ-перенос`],
       [`UV`, `УФ-печать по предметам`],
       [`Шелкография`, `Насыщенная печать тиражей`],
       [`Вышивка`, `Объёмный логотип на текстиле`],
-      [`Embossing`, `Тиснение по материалам`],
+      [`Эмбоссинг`, `Рельефное тиснение по материалам`],
       [`Лазерная гравировка`, `Маркировка по металлу и дереву`],
     ],
     [t, n] = (0, E.useState)(0)
@@ -1197,8 +995,8 @@ function Ce() {
             (0, D.jsx)(`div`, {
               className: `mt-8`,
               children: (0, D.jsx)(de, {
-                dark: !0,
-                children: `Все технологии`,
+                href: `#lead`, dark: !0,
+                children: `Обсудить нанесение`,
               }),
             }),
           ],
@@ -1253,10 +1051,10 @@ function we() {
         children: [
           (0, D.jsxs)(`div`, {
             children: [
-              (0, D.jsx)(A, { children: `Нам доверяют` }),
+              (0, D.jsx)(A, { children: `Для разных задач` }),
               (0, D.jsx)(`h2`, {
                 className: `mt-4 font-heading uppercase tracking-[-1px]`,
-                children: `Наши заказчики`,
+                children: `Мерч для вашей команды`,
               }),
             ],
           }),
@@ -1269,14 +1067,14 @@ function we() {
       (0, D.jsx)(`div`, {
         className: `mx-auto grid max-w-[1600px] grid-cols-2 border-l border-t border-line sm:grid-cols-4`,
         children: [
-          `СИБУР`,
-          `Яндекс`,
-          `Газпром`,
-          `СБЕР`,
-          `Тюменская область`,
-          `Росатом`,
-          `Тинькофф`,
-          `МТС`,
+          `Компании`,
+          `Спортивные команды`,
+          `Гостиницы`,
+          `Фитнес-клубы`,
+          `События`,
+          `Медицинские центры`,
+          `Локальные бренды`,
+          `SPA и wellness`,
         ].map((e) =>
           (0, D.jsx)(
             `div`,
@@ -1298,7 +1096,7 @@ function Oe() {
   let e = [
       [
         `Какой минимальный тираж?`,
-        `Работаем от 1 штуки — можно изготовить пробный образец или крупную партию до десятков тысяч изделий.`,
+        `Минимальный тираж — от 10 штук. Подберём готовые изделия под вашу задачу и нанесём логотип. Если подходящей основы нет, обсудим индивидуальное изготовление.`,
       ],
       [
         `Сколько времени занимает производство?`,
@@ -1460,7 +1258,8 @@ function ke({ innerPage: e = !1, privacyPage: t = !1, rootPrefix: n }) {
                   (0, D.jsx)(
                     `a`,
                     {
-                      href: `#`,
+                      href: e === `TG` ? `https://t.me/tyumenfactory` : `https://vk.ru/tyumenfactory`,
+                      target: `_blank`, rel: `noopener noreferrer`,
                       className: `grid h-10 w-10 place-items-center border border-white/20 font-mono text-xs transition-colors hover:border-acid hover:bg-acid hover:text-ink`,
                       children: e,
                     },
@@ -1483,7 +1282,7 @@ function ke({ innerPage: e = !1, privacyPage: t = !1, rootPrefix: n }) {
                     `li`,
                     {
                       children: (0, D.jsx)(`a`, {
-                        href: e === `Кейсы` ? l : a,
+                        href: e === `Кейсы` ? l : e === `Отзывы` ? `https://2gis.ru/tyumen/firm/1830115630081608/tab/reviews` : `${i}#assortment`,
                         className: `transition-colors hover:text-acid`,
                         children: e,
                       }),
@@ -1536,11 +1335,11 @@ function ke({ innerPage: e = !1, privacyPage: t = !1, rootPrefix: n }) {
               (0, D.jsxs)(`ul`, {
                 className: `mt-5 space-y-2 text-[16px] text-paper/80`,
                 children: [
-                  (0, D.jsx)(`li`, { children: `+7 (3452) 00-00-00` }),
-                  (0, D.jsx)(`li`, { children: `hello@tfm.ru` }),
+                  (0, D.jsx)(`li`, { children: <a href="tel:+79222672781">+7 (922) 267-27-81</a> }),
+                  (0, D.jsx)(`li`, { children: <a href="mailto:461754@mail.ru">461754@mail.ru</a> }),
                   (0, D.jsx)(`li`, {
                     className: `text-paper/60`,
-                    children: `г. Тюмень, ул. Республики, 1`,
+                    children: <a href="https://go.2gis.com/IgaPH" target="_blank" rel="noopener noreferrer">Тюмень · офис и маршрут ↗</a>,
                   }),
                 ],
               }),
@@ -1572,11 +1371,12 @@ function Ae() {
   let [e, t] = (0, E.useState)(0),
     n = [
       {
-        image: k.embroidery2,
+        image: media.production,
         alt: `Производственный участок Тюменской фабрики мерча`,
       },
-      { image: k.fabric, alt: `Материалы и оборудование в мастерской` },
-      { image: k.toteCaps, alt: `Образцы готового корпоративного мерча` },
+      { image: media["embroidery-detail"], alt: `Вышивка логотипа крупным планом` },
+      { image: media.studio, alt: `Работа над вышивкой в мастерской` },
+      { image: media["cap-video-poster"], alt: `Видео: машинная вышивка на бейсболке`, video: true },
     ]
   return (0, D.jsxs)(`div`, {
     id: `top`,
@@ -1590,7 +1390,7 @@ function Ae() {
             className: `relative min-h-[720px] overflow-hidden bg-coal text-paper lg:min-h-[860px]`,
             children: [
               (0, D.jsx)(`img`, {
-                src: O(k.embroidery2, 1800, 1200),
+                src: media.production,
                 alt: `Производство Тюменской фабрики мерча`,
                 className: `absolute inset-0 h-full w-full object-cover`,
               }),
@@ -1619,7 +1419,7 @@ function Ae() {
                     }),
                     (0, D.jsx)(`p`, {
                       className: `mt-6 max-w-xl text-[16px] leading-relaxed text-paper/75 sm:text-[18px]`,
-                      children: `С 2009 года создаём корпоративный мерч, который работает на бренд — от единичных изделий до больших тиражей.`,
+                      children: `Наша история началась в 2009 году с машинной вышивки. Сегодня подбираем и брендируем готовый мерч, а при необходимости создаём изделия с нуля. Работаем с тиражами от 10 штук.`,
                     }),
                   ],
                 }),
@@ -1628,10 +1428,10 @@ function Ae() {
           }),
           (0, D.jsx)(he, {
             items: [
-              [`16 лет`, `На рынке мерча`],
-              [`500+`, `Активных клиентов`],
-              [`50+`, `Видов продукции`],
-              [`1 000 000+`, `Изделий выпущено`],
+              [`с 2009`, `Начало нашей истории`],
+              [`от 10 шт`, `Минимальный тираж`],
+              [`под ключ`, `От подбора до нанесения`],
+              [`по РФ`, `Доставляем заказы`],
             ],
           }),
           (0, D.jsx)(`section`, {
@@ -1662,22 +1462,22 @@ function Ae() {
                     [
                       `2009`,
                       `Основание`,
-                      `Открыли первый цех вышивки в Тюмени и выполнили первые заказы для местных компаний.`,
+                      `Начало работы агентства машинной вышивки и бизнес-сувениров «Patisson».`,
                     ],
                     [
                       `2016`,
                       `Расширение`,
-                      `Запустили собственные участки печати и начали работать с клиентами по всему Уральскому округу.`,
+                      `После ребрендинга компания получила название «Тюменская вышивальная фабрика».`,
                     ],
                     [
-                      `2021`,
-                      `Новый масштаб`,
-                      `Собрали команду дизайнеров и технологов, расширили ассортимент одежды и аксессуаров.`,
+                      `2024`,
+                      `Мерч под ключ`,
+                      `Активно развиваем направление мерча и сувенирной продукции под ключ.`,
                     ],
                     [
                       `2026`,
                       `Сегодня`,
-                      `Создаём мерч для компаний по всей России и контролируем каждый этап внутри производства.`,
+                      `Направление мерча выделилось в отдельное юридическое лицо — «Тюменская фабрика мерча».`,
                     ],
                   ].map(([e, t, n]) =>
                     (0, D.jsxs)(
@@ -1732,17 +1532,23 @@ function Ae() {
                   }),
                   (0, D.jsx)(`p`, {
                     className: `max-w-xs text-[15px] leading-relaxed text-ink/70`,
-                    children: `Здесь дизайнеры, менеджеры и мастера работают рядом, поэтому путь от первого эскиза до готового изделия остаётся прозрачным.`,
+                    children: `Показываем работу с изделиями и детали нанесения. От подбора основы до готового заказа — помогаем на каждом этапе.`,
                   }),
                 ],
               }),
               (0, D.jsxs)(`div`, {
                 className: `relative aspect-[4/3] overflow-hidden bg-neutral-200 sm:aspect-[16/8]`,
                 children: [
-                  (0, D.jsx)(
+                  n[e].video ? (0, D.jsx)(`video`, {
+                    controls: true, playsInline: true, preload: `none`,
+                    poster: n[e].image,
+                    src: `/media/factory/cap-embroidery.mp4`,
+                    "aria-label": n[e].alt,
+                    className: `h-full w-full object-contain bg-coal`,
+                  }, `factory-video`) : (0, D.jsx)(
                     `img`,
                     {
-                      src: O(n[e].image, 1600, 900),
+                      src: n[e].image,
                       alt: n[e].alt,
                       className: `h-full w-full object-cover`,
                     },
@@ -1752,7 +1558,7 @@ function Ae() {
                     type: `button`,
                     onClick: () => t((e - 1 + n.length) % n.length),
                     className: `absolute left-4 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-paper text-ink transition-colors hover:bg-acid`,
-                    "aria-label": `Предыдущее фото`,
+                    "aria-label": `Предыдущий материал`,
                     children: (0, D.jsx)(j, {
                       className: `h-4 w-4 rotate-180`,
                     }),
@@ -1761,18 +1567,18 @@ function Ae() {
                     type: `button`,
                     onClick: () => t((e + 1) % n.length),
                     className: `absolute right-4 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-paper text-ink transition-colors hover:bg-acid`,
-                    "aria-label": `Следующее фото`,
+                    "aria-label": `Следующий материал`,
                     children: (0, D.jsx)(j, { className: `h-4 w-4` }),
                   }),
                   (0, D.jsx)(`div`, {
-                    className: `absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2`,
+                    className: `absolute ${n[e].video ? `top-5` : `bottom-5`} left-1/2 flex -translate-x-1/2 gap-2`,
                     children: n.map((n, r) =>
                       (0, D.jsx)(
                         `button`,
                         {
                           type: `button`,
                           onClick: () => t(r),
-                          "aria-label": `Открыть фото ${r + 1}`,
+                          "aria-label": `Открыть материал ${r + 1}`,
                           className: `h-2 w-2 rounded-full transition-colors ${
                             e === r ? `bg-acid` : `bg-paper/70`
                           }`,
@@ -1792,675 +1598,23 @@ function Ae() {
     ],
   })
 }
-var je = [
-  {
-    category: `Нефть и газ`,
-    name: `Северный характер`,
-    type: `Корпоративная коллекция`,
-    year: `2026`,
-    image: k.hoodie,
-  },
-  {
-    category: `IT`,
-    name: `Технопарк`,
-    type: `Welcome pack для команды`,
-    year: `2026`,
-    image: k.toteCaps,
-  },
-  {
-    category: `Спорт`,
-    name: `Siberia Team`,
-    type: `Мерч для соревнований`,
-    year: `2025`,
-    image: k.cap,
-  },
-  {
-    category: `HoReCa`,
-    name: `Завтрак на районе`,
-    type: `Форма и аксессуары`,
-    year: `2025`,
-    image: k.tee,
-  },
-  {
-    category: `Ритейл`,
-    name: `Локальная марка`,
-    type: `Лимитированная коллекция`,
-    year: `2025`,
-    image: k.tote,
-  },
-  {
-    category: `Нефть и газ`,
-    name: `Ямал`,
-    type: `Набор для события`,
-    year: `2024`,
-    image: k.embroidery,
-  },
-  {
-    category: `Образование`,
-    name: `Новая школа`,
-    type: `Мерч для студентов`,
-    year: `2024`,
-    image: k.shoesTote,
-  },
-  {
-    category: `IT`,
-    name: `Лаборатория будущего`,
-    type: `Подарки для сотрудников`,
-    year: `2024`,
-    image: k.fabric,
-  },
-  {
-    category: `HoReCa`,
-    name: `Город говорит`,
-    type: `Текстиль для команды`,
-    year: `2023`,
-    image: k.embroidery2,
-  },
-]
 function Me() {
-  let e = [
-      `Все`,
-      `Нефть и газ`,
-      `IT`,
-      `Спорт`,
-      `HoReCa`,
-      `Ритейл`,
-      `Образование`,
-    ],
-    [t, n] = (0, E.useState)(`Все`),
-    [r, i] = (0, E.useState)(!1),
-    a = t === `Все` ? je : je.filter((e) => e.category === t)
-  return (0, D.jsxs)(`div`, {
-    id: `top`,
-    className: `min-h-screen bg-paper text-ink`,
-    children: [
-      (0, D.jsx)(pe, { innerPage: !0 }),
-      (0, D.jsxs)(`main`, {
-        children: [
-          (0, D.jsx)(`section`, {
-            className: `bg-coal text-paper`,
-            children: (0, D.jsxs)(`div`, {
-              className: `mx-auto grid max-w-[1600px] gap-10 px-5 sm:px-8 pt-40 pb-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:pt-52 lg:pb-28`,
-              children: [
-                (0, D.jsxs)(`div`, {
-                  children: [
-                    (0, D.jsx)(`div`, {
-                      className: `font-mono text-[12px] uppercase tracking-[0.2em] text-acid sm:text-[13px]`,
-                      children: `Портфолио`,
-                    }),
-                    (0, D.jsxs)(`h1`, {
-                      className: `mt-7 max-w-4xl font-heading uppercase`,
-                      children: [`Наши`, (0, D.jsx)(`br`, {}), `работы`],
-                    }),
-                  ],
-                }),
-                (0, D.jsx)(`div`, {
-                  className: `lg:pb-2`,
-                  children: (0, D.jsx)(`p`, {
-                    className: `max-w-xl text-[16px] leading-[1.55] text-paper/70 sm:text-[18px]`,
-                    children: `Реальные проекты для компаний, команд и событий — от идеи и дизайна до готового тиража.`,
-                  }),
-                }),
-              ],
-            }),
-          }),
-          (0, D.jsx)(`section`, {
-            children: (0, D.jsx)(`div`, {
-              className: `mx-auto flex max-w-[1600px] gap-2 overflow-x-auto px-5 sm:px-8 pt-10 pb-6 sm:pt-12`,
-              children: e.map((e) =>
-                (0, D.jsx)(
-                  `button`,
-                  {
-                    type: `button`,
-                    onClick: () => n(e),
-                    className: `shrink-0 border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
-                      t === e
-                        ? `border-ink bg-ink text-paper`
-                        : `border-line hover:border-ink`
-                    }`,
-                    children: e,
-                  },
-                  e,
-                ),
-              ),
-            }),
-          }),
-          (0, D.jsx)(`section`, {
-            children: (0, D.jsx)(`div`, {
-              className: `mx-auto grid max-w-[1600px] grid-cols-1 border-l border-line sm:grid-cols-2 xl:grid-cols-3`,
-              children: a.map((e, t) =>
-                (0, D.jsxs)(
-                  `article`,
-                  {
-                    className: `group relative overflow-hidden border-b border-r border-line ${
-                      t === 0
-                        ? `border-t`
-                        : t === 1
-                          ? `sm:border-t`
-                          : t === 2
-                            ? `xl:border-t`
-                            : ``
-                    }`,
-                    children: [
-                      t === 0 &&
-                        (0, D.jsx)(`a`, {
-                          href: `severnyy-harakter/`,
-                          className: `absolute inset-0 z-10`,
-                          "aria-label": `Открыть кейс ${e.name}`,
-                        }),
-                      (0, D.jsx)(`div`, {
-                        className: `aspect-[4/3] overflow-hidden bg-neutral-200 sm:aspect-[4/5]`,
-                        children: (0, D.jsx)(`img`, {
-                          src: O(e.image, 900, 1050),
-                          alt: `${e.name} — ${e.type}`,
-                          className: `h-full w-full object-cover transition-transform duration-500 group-hover:scale-105`,
-                          loading: t > 2 ? `lazy` : `eager`,
-                        }),
-                      }),
-                      (0, D.jsxs)(`div`, {
-                        className: `flex min-h-[150px] items-start justify-between gap-6 p-5 pb-8 sm:min-h-[170px] sm:p-8 lg:p-7`,
-                        children: [
-                          (0, D.jsxs)(`div`, {
-                            children: [
-                              (0, D.jsx)(`div`, {
-                                className: `inline-flex bg-ink px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-paper`,
-                                children: e.category,
-                              }),
-                              (0, D.jsx)(`h2`, {
-                                className: `mt-4 font-display text-[1.05rem] uppercase sm:text-[1.2rem]`,
-                                children: e.name,
-                              }),
-                              (0, D.jsx)(`p`, {
-                                className: `mt-2 text-[14px] leading-relaxed text-ink/60`,
-                                children: e.type,
-                              }),
-                            ],
-                          }),
-                          (0, D.jsxs)(`div`, {
-                            className: `flex shrink-0 flex-col items-end gap-4 font-mono text-[10px] text-ash`,
-                            children: [
-                              (0, D.jsx)(`span`, { children: e.year }),
-                              (0, D.jsx)(`span`, {
-                                className: `grid h-8 w-8 place-items-center rounded-full border border-line transition-colors group-hover:border-acid group-hover:bg-acid group-hover:text-ink`,
-                                children: (0, D.jsx)(j, {
-                                  className: `h-3.5 w-3.5`,
-                                }),
-                              }),
-                            ],
-                          }),
-                        ],
-                      }),
-                    ],
-                  },
-                  e.name,
-                ),
-              ),
-            }),
-          }),
-          (0, D.jsx)(`div`, {
-            className: `mt-[100px]`,
-            children: (0, D.jsx)(xe, {
-              onSubmit: () => {
-                i(!0), setTimeout(() => i(!1), 2600)
-              },
-              innerPage: !0,
-            }),
-          }),
-          (0, D.jsx)(`div`, {
-            className: `mt-[100px]`,
-            children: (0, D.jsx)(Oe, {}),
-          }),
-        ],
-      }),
-      (0, D.jsx)(ke, { innerPage: !0 }),
-      (0, D.jsx)(Ye, { show: r }),
-    ],
-  })
-}
-function Ne() {
-  let e = je[0],
-    [t, n] = (0, E.useState)(null),
-    [r, i] = (0, E.useState)(100),
-    [a, o] = (0, E.useState)(null),
-    [s, c] = (0, E.useState)({ width: 0, height: 0 }),
-    l = (0, E.useRef)(null),
-    u = (0, E.useRef)(null),
-    d = (0, E.useRef)(null),
-    f = (0, E.useRef)(null),
-    p = (0, E.useRef)({ x: 0.5, y: 0.5 }),
-    m = (0, E.useRef)(100),
-    h = (0, E.useRef)(null),
-    g = (0, E.useRef)(!1),
-    _ = (0, E.useRef)(null),
-    v = [
-      [`Задача`, `Создать корпоративную коллекцию для команды`],
-      [`Решение`, `Худи, футболки и аксессуары с вышивкой`],
-      [`Тираж`, `240 изделий`],
-      [`Срок`, `18 рабочих дней`],
-      [`Клиент`, `Северный характер`],
-    ],
-    y = [k.hoodie, k.embroidery, k.toteCaps, k.fabric, k.cap],
-    b = t !== null,
-    x =
-      a && s.width && s.height
-        ? Math.min(s.width / a.width, s.height / a.height)
-        : 0,
-    S = a ? Math.round((a.width * x * r) / 100) : 0,
-    C = a ? Math.round((a.height * x * r) / 100) : 0,
-    w = () => {
-      let e = u.current
-      if (!e) return
-      let t = e.scrollWidth - e.clientWidth,
-        n = e.scrollHeight - e.clientHeight
-      p.current = {
-        x: t > 0 ? e.scrollLeft / t : 0.5,
-        y: n > 0 ? e.scrollTop / n : 0.5,
-      }
-    }
-  ;(0, E.useEffect)(() => {
-    if (!b) return
-    let e = document.body.style.overflow
-    ;(document.body.style.overflow = `hidden`), d.current?.focus()
-    let t = (e) => {
-      if (e.key === `Escape`) n(null)
-      else if (e.key === `ArrowRight`)
-        n((e) => (e === null ? null : (e + 1) % y.length)),
-          i(100),
-          (m.current = 100),
-          o(null),
-          (p.current = { x: 0.5, y: 0.5 })
-      else if (e.key === `ArrowLeft`)
-        n((e) => (e === null ? null : (e - 1 + y.length) % y.length)),
-          i(100),
-          (m.current = 100),
-          o(null),
-          (p.current = { x: 0.5, y: 0.5 })
-      else if (e.key === `Tab`) {
-        let t = l.current?.querySelectorAll(`button`)
-        if (!t?.length) return
-        let n = t[0],
-          r = t[t.length - 1]
-        e.shiftKey && document.activeElement === n
-          ? (e.preventDefault(), r.focus())
-          : !e.shiftKey &&
-            document.activeElement === r &&
-            (e.preventDefault(), n.focus())
-      }
-    }
-    return (
-      window.addEventListener(`keydown`, t),
-      () => {
-        ;(document.body.style.overflow = e),
-          window.removeEventListener(`keydown`, t),
-          f.current?.focus()
-      }
-    )
-  }, [b]),
-    (0, E.useEffect)(() => {
-      if (!b || !u.current) return
-      let e = u.current,
-        t = (e) =>
-          Math.hypot(e[0].clientX - e[1].clientX, e[0].clientY - e[1].clientY),
-        n = (e) => {
-          e.touches.length === 2 &&
-            (_.current !== null && window.clearTimeout(_.current),
-            (g.current = !0),
-            (h.current = {
-              distance: Math.max(1, t(e.touches)),
-              zoom: m.current,
-            }))
-        },
-        r = (e) => {
-          if (!h.current || e.touches.length !== 2) return
-          e.preventDefault()
-          let n = Math.min(
-            250,
-            Math.max(
-              100,
-              Math.round((h.current.zoom * t(e.touches)) / h.current.distance),
-            ),
-          )
-          n !== m.current && (w(), (m.current = n), i(n))
-        },
-        a = (e) => {
-          if (h.current && e.touches.length < 2) {
-            h.current = null
-            let e = Math.min(
-              250,
-              Math.max(100, Math.round(m.current / 25) * 25),
-            )
-            w(), (m.current = e), i(e)
-          }
-          e.touches.length === 0 &&
-            g.current &&
-            (_.current = window.setTimeout(() => {
-              ;(g.current = !1), (_.current = null)
-            }, 400))
-        }
-      return (
-        e.addEventListener(`touchstart`, n, { passive: !0 }),
-        e.addEventListener(`touchmove`, r, { passive: !1 }),
-        e.addEventListener(`touchend`, a),
-        e.addEventListener(`touchcancel`, a),
-        () => {
-          e.removeEventListener(`touchstart`, n),
-            e.removeEventListener(`touchmove`, r),
-            e.removeEventListener(`touchend`, a),
-            e.removeEventListener(`touchcancel`, a),
-            _.current !== null && window.clearTimeout(_.current),
-            (h.current = null),
-            (g.current = !1)
-        }
-      )
-    }, [b]),
-    (0, E.useEffect)(() => {
-      if (!b || !u.current) return
-      let e = u.current,
-        t = () => {
-          let t = window.getComputedStyle(e),
-            n =
-              e.clientWidth -
-              parseFloat(t.paddingLeft) -
-              parseFloat(t.paddingRight),
-            r =
-              e.clientHeight -
-              parseFloat(t.paddingTop) -
-              parseFloat(t.paddingBottom)
-          c((e) =>
-            e.width === n && e.height === r ? e : { width: n, height: r },
-          )
-        },
-        n = new ResizeObserver(t)
-      return n.observe(e), t(), () => n.disconnect()
-    }, [b]),
-    (0, E.useEffect)(() => {
-      if (!b || !S || !C) return
-      let e = window.requestAnimationFrame(() => {
-        let e = u.current
-        e &&
-          ((e.scrollLeft =
-            Math.max(0, e.scrollWidth - e.clientWidth) * p.current.x),
-          (e.scrollTop =
-            Math.max(0, e.scrollHeight - e.clientHeight) * p.current.y))
-      })
-      return () => window.cancelAnimationFrame(e)
-    }, [b, t, r, S, C])
-  let ee = (e) => {
-      n((e + y.length) % y.length),
-        i(100),
-        (m.current = 100),
-        o(null),
-        (p.current = { x: 0.5, y: 0.5 })
-    },
-    te = (e) => {
-      w(), (m.current = e), i(e)
-    }
-  return (0, D.jsxs)(`div`, {
-    id: `top`,
-    className: `min-h-screen bg-paper text-ink`,
-    children: [
-      (0, D.jsx)(pe, { innerPage: !0, rootPrefix: `../../` }),
-      (0, D.jsxs)(`main`, {
-        children: [
-          (0, D.jsxs)(`section`, {
-            className: `relative min-h-[680px] overflow-hidden bg-coal text-paper lg:min-h-[820px]`,
-            children: [
-              (0, D.jsx)(`img`, {
-                src: O(e.image, 1800, 1100),
-                alt: `${e.name} — ${e.type}`,
-                className: `absolute inset-0 h-full w-full object-cover`,
-              }),
-              (0, D.jsx)(`div`, {
-                className: `absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-black/15`,
-              }),
-              (0, D.jsx)(`div`, {
-                className: `absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20`,
-              }),
-              (0, D.jsx)(`div`, {
-                className: `relative mx-auto flex min-h-[680px] max-w-[1600px] items-end px-5 sm:px-8 pt-40 pb-16 lg:min-h-[820px] lg:pb-24`,
-                children: (0, D.jsxs)(`div`, {
-                  className: `max-w-4xl`,
-                  children: [
-                    (0, D.jsx)(`div`, {
-                      className: `inline-flex bg-acid px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.17em] text-ink`,
-                      children: e.category,
-                    }),
-                    (0, D.jsxs)(`h1`, {
-                      className: `mt-6 font-heading uppercase`,
-                      children: [`Северный`, (0, D.jsx)(`br`, {}), `характер`],
-                    }),
-                    (0, D.jsx)(`p`, {
-                      className: `mt-6 max-w-xl text-[16px] leading-relaxed text-paper/75 sm:text-[18px]`,
-                      children: `Корпоративная коллекция для команды, которая работает в суровом климате и ценит функциональные вещи.`,
-                    }),
-                    (0, D.jsx)(`a`, {
-                      href: `../../#lead`,
-                      "data-quiz-open": !0,
-                      className: `mt-8 inline-flex`,
-                      children: (0, D.jsx)(M, { children: `ХОЧУ ТАКЖЕ` }),
-                    }),
-                  ],
-                }),
-              }),
-            ],
-          }),
-          (0, D.jsxs)(`section`, {
-            className: `mx-auto mt-[100px] grid max-w-[1600px] grid-cols-1 border border-line lg:grid-cols-[1.2fr_0.8fr]`,
-            children: [
-              (0, D.jsxs)(`div`, {
-                className: `px-5 py-14 sm:px-8 lg:border-r lg:border-line lg:px-16 lg:py-20`,
-                children: [
-                  (0, D.jsx)(A, { children: `О проекте` }),
-                  (0, D.jsxs)(`h2`, {
-                    className: `mt-6 font-heading uppercase tracking-[-1px]`,
-                    children: [
-                      `Мерч для`,
-                      (0, D.jsx)(`br`, {}),
-                      `северной команды`,
-                    ],
-                  }),
-                  (0, D.jsxs)(`div`, {
-                    className: `mt-8 max-w-2xl space-y-5 text-[16px] leading-relaxed text-ink/70`,
-                    children: [
-                      (0, D.jsx)(`p`, {
-                        children: `Задачей было создать цельную коллекцию одежды и аксессуаров, которая объединит сотрудников и останется удобной в повседневной работе.`,
-                      }),
-                      (0, D.jsx)(`p`, {
-                        children: `Мы разработали спокойную графическую систему, подобрали плотный текстиль и использовали износостойкую вышивку. Перед запуском тиража изготовили образцы и проверили посадку изделий.`,
-                      }),
-                    ],
-                  }),
-                ],
-              }),
-              (0, D.jsx)(`div`, {
-                className: `px-5 py-10 sm:px-8 lg:px-14 lg:py-20`,
-                children: v.map(([e, t]) =>
-                  (0, D.jsxs)(
-                    `div`,
-                    {
-                      className: `border-b border-line py-4 first:pt-0 last:border-b-0`,
-                      children: [
-                        (0, D.jsx)(`div`, {
-                          className: `font-mono text-[13px] uppercase tracking-[0.16em] text-ash`,
-                          children: e,
-                        }),
-                        (0, D.jsx)(`div`, {
-                          className: `mt-2 text-[16px] font-semibold leading-snug`,
-                          children: t,
-                        }),
-                      ],
-                    },
-                    e,
-                  ),
-                ),
-              }),
-            ],
-          }),
-          (0, D.jsx)(`section`, {
-            className: `mx-auto mt-[100px] grid max-w-[1600px] grid-cols-1 gap-3 px-5 sm:grid-cols-2 sm:px-8`,
-            children: y.map((e, t) =>
-              (0, D.jsx)(
-                `button`,
-                {
-                  type: `button`,
-                  onClick: (e) => {
-                    ;(f.current = e.currentTarget), ee(t)
-                  },
-                  "aria-label": `Увеличить фото ${t + 1} проекта «Северный характер»`,
-                  className: `group relative overflow-hidden bg-neutral-200 text-left cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-                    t === 2 ? `sm:col-span-2 sm:aspect-[16/8]` : `aspect-[4/5]`
-                  }`,
-                  children: (0, D.jsx)(`img`, {
-                    src: O(e, t === 2 ? 1600 : 900, t === 2 ? 800 : 1100),
-                    alt: `Деталь проекта «Северный характер», фото ${t + 1}`,
-                    className: `h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]`,
-                    loading: t > 1 ? `lazy` : `eager`,
-                  }),
-                },
-                `${e}-${t}`,
-              ),
-            ),
-          }),
-          (0, D.jsx)(`div`, {
-            className: `mt-[100px]`,
-            children: (0, D.jsx)(Oe, {}),
-          }),
-        ],
-      }),
-      (0, D.jsx)(ke, { innerPage: !0, rootPrefix: `../../` }),
-      t !== null &&
-        (0, D.jsxs)(`div`, {
-          ref: l,
-          role: `dialog`,
-          "aria-modal": `true`,
-          "aria-label": `Просмотр фотографий проекта «Северный характер»`,
-          className: `fixed inset-0 z-[100] flex flex-col bg-coal text-paper`,
-          children: [
-            (0, D.jsxs)(`div`, {
-              className: `flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/15 px-5 py-4 sm:flex-nowrap sm:gap-4 sm:px-8`,
-              children: [
-                (0, D.jsxs)(`div`, {
-                  className: `min-w-0 max-[639px]:w-full`,
-                  children: [
-                    (0, D.jsx)(`div`, {
-                      className: `font-mono text-[10px] uppercase tracking-[0.2em] text-acid`,
-                      children: `Галерея проекта`,
-                    }),
-                    (0, D.jsx)(`div`, {
-                      className: `mt-1 truncate font-display text-[15px] uppercase sm:text-[18px]`,
-                      children: `Северный характер`,
-                    }),
-                  ],
-                }),
-                (0, D.jsxs)(`div`, {
-                  className: `flex shrink-0 items-center gap-2 max-[639px]:w-full`,
-                  children: [
-                    (0, D.jsx)(`button`, {
-                      type: `button`,
-                      onClick: () => te(Math.max(100, r - 25)),
-                      disabled: r <= 100,
-                      "aria-label": `Уменьшить фотографию`,
-                      className: `grid h-11 w-11 place-items-center border border-white/30 font-display text-[22px] transition-colors hover:border-acid hover:bg-acid hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid disabled:cursor-not-allowed disabled:opacity-35`,
-                      children: `−`,
-                    }),
-                    (0, D.jsxs)(`span`, {
-                      className: `w-10 text-center font-mono text-[11px] text-acid`,
-                      role: `status`,
-                      "aria-live": `polite`,
-                      children: [r, `%`],
-                    }),
-                    (0, D.jsx)(`button`, {
-                      type: `button`,
-                      onClick: () => te(Math.min(250, r + 25)),
-                      disabled: r >= 250,
-                      "aria-label": `Увеличить фотографию`,
-                      className: `grid h-11 w-11 place-items-center border border-white/30 font-display text-[22px] transition-colors hover:border-acid hover:bg-acid hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid disabled:cursor-not-allowed disabled:opacity-35`,
-                      children: `+`,
-                    }),
-                    (0, D.jsx)(`button`, {
-                      ref: d,
-                      type: `button`,
-                      onClick: () => n(null),
-                      "aria-label": `Закрыть просмотр`,
-                      className: `grid h-11 w-11 place-items-center border border-paper bg-paper text-ink transition-colors hover:border-acid hover:bg-acid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid max-[639px]:ml-auto`,
-                      children: (0, D.jsx)(`svg`, {
-                        viewBox: `0 0 24 24`,
-                        fill: `none`,
-                        className: `h-5 w-5`,
-                        "aria-hidden": `true`,
-                        children: (0, D.jsx)(`path`, {
-                          d: `M5 5 19 19M19 5 5 19`,
-                          stroke: `currentColor`,
-                          strokeWidth: `1.8`,
-                        }),
-                      }),
-                    }),
-                  ],
-                }),
-              ],
-            }),
-            (0, D.jsx)(`div`, {
-              ref: u,
-              className: `min-h-0 flex-1 overflow-auto p-5 sm:p-8`,
-              style: { touchAction: `pan-x pan-y` },
-              children: (0, D.jsx)(`div`, {
-                className: `flex h-full min-h-full min-w-full items-center justify-center`,
-                style: S && C ? { width: S, height: C } : void 0,
-                children: (0, D.jsx)(
-                  `img`,
-                  {
-                    src: `https://images.unsplash.com/photo-${y[t]}?w=2400&auto=format`,
-                    alt: `Деталь проекта «Северный характер», фото ${t + 1}`,
-                    onLoad: (e) =>
-                      o({
-                        width: e.currentTarget.naturalWidth,
-                        height: e.currentTarget.naturalHeight,
-                      }),
-                    onClick: () => {
-                      !g.current && r < 250 && te(Math.min(250, r + 25))
-                    },
-                    style: S && C ? { width: S, height: C } : void 0,
-                    className: `${
-                      S && C
-                        ? `block max-h-none max-w-none`
-                        : `max-h-full max-w-full`
-                    } object-contain ${
-                      r < 250 ? `cursor-zoom-in` : `cursor-default`
-                    }`,
-                  },
-                  t,
-                ),
-              }),
-            }),
-            (0, D.jsxs)(`div`, {
-              className: `flex shrink-0 items-center justify-between gap-3 border-t border-white/15 px-5 py-4 sm:px-8`,
-              children: [
-                (0, D.jsx)(`button`, {
-                  type: `button`,
-                  onClick: () => ee(t - 1),
-                  className: `h-11 border border-white/30 px-4 font-display text-[12px] uppercase transition-colors hover:border-acid hover:bg-acid hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid`,
-                  children: `Назад`,
-                }),
-                (0, D.jsxs)(`span`, {
-                  className: `font-mono text-[12px] tracking-[0.2em] text-acid`,
-                  children: [
-                    String(t + 1).padStart(2, `0`),
-                    ` / `,
-                    String(y.length).padStart(2, `0`),
-                  ],
-                }),
-                (0, D.jsx)(`button`, {
-                  type: `button`,
-                  onClick: () => ee(t + 1),
-                  className: `h-11 border border-white/30 px-4 font-display text-[12px] uppercase transition-colors hover:border-acid hover:bg-acid hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid`,
-                  children: `Далее`,
-                }),
-              ],
-            }),
-          ],
-        }),
-    ],
-  })
+  const [sent, setSent] = E.useState(false)
+  return <div id="top" className="min-h-screen bg-paper text-ink">
+    {D.jsx(pe, {innerPage: true, rootPrefix: "/"})}
+    <main>
+      <section className="bg-coal text-paper"><div className="mx-auto max-w-[1600px] px-5 sm:px-8 pt-40 pb-16 lg:pt-52 lg:pb-24">
+        <span className="font-mono text-[13px] uppercase tracking-[0.2em] text-acid">Портфолио фабрики</span>
+        <h1 className="mt-7 font-heading uppercase">Наши<br />работы</h1>
+        <p className="mt-7 max-w-xl text-[16px] leading-relaxed text-paper/70">Подбираем вещи, наносим логотипы и создаём мерч под задачу. Здесь — фотографии изделий и деталей из архива фабрики.</p>
+      </div></section>
+      <ClientPortfolio />
+      <div className="mt-[100px]">{D.jsx(xe, {innerPage:true, onSubmit:()=>{setSent(true);setTimeout(()=>setSent(false),2600)}})}</div>
+      <div className="mt-[100px]">{D.jsx(Oe,{})}</div>
+    </main>
+    {D.jsx(ke, {innerPage:true, rootPrefix:"/"})}
+    {D.jsx(Ye,{show:sent})}
+  </div>
 }
 function Pe() {
   return D.jsx(BlogPage, {
@@ -2488,47 +1642,47 @@ function Ie() {
     r = {
       "Рюкзаки и сумки": {
         description: `Практичный мерч для команды, мероприятий и ежедневного использования. Подберём конструкцию, материал и способ нанесения под задачу и бюджет.`,
-        images: [re, ie, O(k.tote, 1e3, 800)],
+        images: productMedia(n, t.title).images,
         methods: [
           [`Шелкография`, `Стойкая печать для средних и крупных тиражей.`],
           [`Вышивка`, `Фактурное нанесение с премиальным внешним видом.`],
-          [`DTF-печать`, `Полноцветные изображения и небольшие партии.`],
-          [`Термоперенос`, `Оперативное нанесение логотипов и надписей.`],
+          [`ДТФ / Флекс`, `Полноцветные изображения и небольшие партии.`],
+          [`Эмбоссинг`, `Рельефное тиснение на подходящих материалах.`],
         ],
       },
       Одежда: {
-        description: `Брендированная одежда для сотрудников, клиентов и мероприятий. Поможем выбрать посадку, плотность ткани, цвет и технологию нанесения.`,
-        images: [n === `Худи` || n === `Свитшоты` ? ee : te, ee, T],
+        description: `Подберём готовую одежду для сотрудников, клиентов и мероприятий и нанесём логотип. Если подходящей модели нет — изготовим под заказ. Тираж от 10 штук.`,
+        images: productMedia(n, t.title).images,
         methods: [
           [`Вышивка`, `Для плотных тканей, логотипов и небольших деталей.`],
           [`Шелкография`, `Насыщенные принты и выгодные тиражи от 50 штук.`],
-          [`DTF-печать`, `Фотографическая детализация и малые партии.`],
-          [`Термоперенос`, `Быстрое нанесение имён, номеров и логотипов.`],
+          [`ДТФ / Флекс`, `Фотографическая детализация и малые партии.`],
+          [`Эмбоссинг`, `Рельефный рисунок на подходящих тканях.`],
         ],
       },
       "Головные уборы": {
         description: `Головные уборы для корпоративных коллекций, промо и командной формы. Настроим посадку и аккуратно адаптируем логотип под изделие.`,
-        images: [ne, O(k.cap, 1e3, 800), ae],
+        images: productMedia(n, t.title).images,
         methods: [
           [`Вышивка`, `Износостойкий объёмный логотип для ежедневной носки.`],
           [`Шевроны`, `Съёмные и пришивные нашивки сложной формы.`],
-          [`DTF-печать`, `Цветные изображения и небольшие тиражи.`],
-          [`Термоперенос`, `Лёгкие надписи и персонализация изделий.`],
+          [`ДТФ / Флекс`, `Цветные изображения и небольшие тиражи.`],
+          [`Эмбоссинг`, `Рельефное нанесение на подходящей основе.`],
         ],
       },
       "Верхняя одежда": {
         description: `Функциональная одежда для команды, выездных мероприятий и работы на улице. Учитываем свойства ткани и условия эксплуатации.`,
-        images: [T, ee, O(k.fabric, 1e3, 800)],
+        images: productMedia(n, t.title).images,
         methods: [
           [`Вышивка`, `Надёжное нанесение для флиса и плотных материалов.`],
           [`Шевроны`, `Выразительный знак без риска повредить ткань.`],
-          [`DTF-печать`, `Детальные изображения с точной передачей цвета.`],
-          [`Термоперенос`, `Персонализация формы и небольших партий.`],
+          [`ДТФ / Флекс`, `Детальные изображения с точной передачей цвета.`],
+          [`Эмбоссинг`, `Рельефное тиснение на совместимых материалах.`],
         ],
       },
       Аксессуары: {
         description: `Полезные брендированные предметы, которые остаются с человеком каждый день. Подберём основу и технологию под материал изделия.`,
-        images: [n === `Нашивки` ? ae : ie, ae, re],
+        images: productMedia(n, t.title).images,
         methods: [
           [`UV-печать`, `Полноцветное нанесение на твёрдые поверхности.`],
           [`UV DTF`, `Перенос изображения на изделия сложной формы.`],
@@ -2556,8 +1710,8 @@ function Ie() {
               `Универсальная модель прямого кроя для массовых тиражей и мероприятий.`,
             ],
             [
-              `Премиум-футболки`,
-              `Плотные материалы, аккуратная посадка и расширенная палитра цветов.`,
+              `Фактурные футболки`,
+              `Нестандартная фактура ткани, подходящий цвет и аккуратное нанесение.`,
             ],
           ]
         : [
@@ -2585,10 +1739,10 @@ function Ie() {
             className: `relative min-h-[704px] overflow-hidden bg-coal text-paper lg:min-h-[848px]`,
             children: [
               (0, D.jsx)(`img`, {
-                src: i[t.title],
+                src: productMedia(n, t.title).hero,
                 alt: ``,
                 "aria-hidden": `true`,
-                className: `absolute inset-0 h-full w-full object-cover object-[62%_center] lg:object-center`,
+                className: `factory-product-hero absolute inset-0 h-full w-full object-cover object-[62%_center] lg:object-center`,
               }),
               (0, D.jsx)(`div`, {
                 className: `absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-black/20 lg:hidden`,
@@ -2648,14 +1802,14 @@ function Ie() {
                           `Какие `,
                           n.toLowerCase(),
                           (0, D.jsx)(`br`, { className: `hidden sm:block` }),
-                          ` мы изготавливаем`,
+                          ` мы подбираем`,
                         ],
                       }),
                     ],
                   }),
                   (0, D.jsx)(`p`, {
                     className: `max-w-xs text-[15px] leading-relaxed text-ink/70`,
-                    children: `Подберём модель, материал и детали под вашу задачу — от базовых вариантов до индивидуального производства.`,
+                    children: `В первую очередь подбираем готовые изделия под заказ. Индивидуальное изготовление — если готовой основы под вашу задачу нет. На фото — примеры наших работ, не фиксированный каталог моделей.`,
                   }),
                 ],
               }),
@@ -2764,7 +1918,9 @@ var Le = [
     title: `Общие положения`,
     paragraphs: [
       `Настоящая политика описывает порядок обработки и защиты персональных данных посетителей сайта Тюменской фабрики мерча. Документ подготовлен с учётом требований Федерального закона № 152-ФЗ «О персональных данных».`,
-      `Оператором персональных данных является организация, управляющая сайтом и принимающая обращения через размещённые на нём формы. Полное наименование, юридический адрес и реквизиты Оператора будут добавлены после согласования с клиентом.`,
+      `Оператор персональных данных — физическое лицо Голуб Ольга Олеговна, ИНН 861001095896. Оператор определяет цели и способы обработки данных посетителей сайта и принимает обращения через размещённые на нём формы.`,
+      `Почтовый адрес для обращений: 625062, Россия, Тюменская область, г. Тюмень, ул. Федюнинского, 7, 1, 17.`,
+      `Электронная почта для обращений по вопросам обработки персональных данных: 461754@mail.ru.`,
       `Политика применяется ко всей информации, которую Оператор получает при посещении сайта, отправке заявки или ином взаимодействии пользователя с его функциональностью.`,
     ],
   },
@@ -2793,13 +1949,13 @@ var Le = [
     title: `Какие данные собираются`,
     paragraphs: [
       `При обращении через сайт могут обрабатываться имя, номер телефона, контакт в Telegram или WhatsApp, содержание задачи и иные сведения, которые пользователь самостоятельно укажет в сообщении.`,
-      `Сайт также может автоматически получать обезличенные технические сведения: тип и версию браузера, параметры устройства и экрана, операционную систему, IP-адрес, источник перехода, время посещения и файлы cookie.`,
+      `При обращении к сайту сервер получает технические сведения, в том числе IP-адрес, время запроса, адрес страницы и сведения о браузере. Они используются в серверных журналах для работы сайта, диагностики ошибок и защиты от злоупотреблений. Данные веб-аналитики описаны отдельно в разделе «Файлы cookie и Яндекс Метрика».`,
     ],
     items: [
       `Имя пользователя`,
       `Телефон или контакт в мессенджере`,
       `Описание задачи и пожелания к проекту`,
-      `Обезличенные технические данные`,
+      `Технические сведения о запросах к сайту`,
     ],
   },
   {
@@ -2814,10 +1970,14 @@ var Le = [
   {
     id: `cookies`,
     number: `06`,
-    title: `Cookie и аналитика`,
+    title: `Файлы cookie и Яндекс Метрика`,
     paragraphs: [
-      `Сайт может использовать cookie и сервисы веб-аналитики, чтобы понимать, какие страницы посещают пользователи и как можно улучшить интерфейс. Полученная статистика анализируется в обезличенном виде.`,
-      `Пользователь может ограничить или полностью отключить cookie в настройках браузера. В таком случае отдельные элементы сайта могут работать не в полном объёме.`,
+      `Cookie — небольшие записи в браузере. Сайт также использует локальное хранилище браузера (localStorage), чтобы запомнить ваш выбор в отношении аналитики на 180 дней. Эта настройка не содержит имени, телефона или электронной почты. Если браузер удаляет или запрещает хранение данных, уведомление может появиться снова.`,
+      `Для улучшения сайта планируется использование сервиса Яндекс Метрика, предоставляемого ООО «ЯНДЕКС». Сейчас счётчик Метрики не подключён и сайт не отправляет ему данные. После подключения загрузка счётчика будет выполняться только с учётом сохранённого разрешения посетителя.`,
+      `Метрика может обрабатывать адреса посещённых страниц, сведения о посещениях и действиях на сайте, источниках перехода, браузере и устройстве, IP-адрес и идентификаторы cookie. Эти сведения используются для статистики посещаемости и улучшения сайта; их обрабатывают владелец сайта и Яндекс как поставщик сервиса. Точный состав и сроки хранения зависят от настроек счётчика и правил Яндекса.`,
+      `Для базовой статистики не планируется включать Вебвизор, запись содержимого форм или отправку в Метрику имени, телефона, электронной почты и текста заявки. Подключение аналитики не требуется для просмотра страниц и отправки заявок.`,
+      `Изменить выбор или отказаться от аналитики можно кнопкой «Настройки cookie» в этом разделе политики: снимите отметку «Статистика посещений» и сохраните выбор либо нажмите «Без аналитики». Разрешение можно снова включить в этом же окне. Cookie можно также удалить или ограничить средствами браузера.`,
+      `Cookie авторизации используются отдельно для входа владельца в админку и не выдаются обычным посетителям сайта.`,
     ],
   },
   {
@@ -2869,25 +2029,6 @@ function Re() {
                   children: `Как сайт Тюменской фабрики мерча получает, использует и защищает данные посетителей.`,
                 }),
               ],
-            }),
-          }),
-          (0, D.jsx)(`section`, {
-            className: `border-b border-line`,
-            children: (0, D.jsx)(`div`, {
-              className: `mx-auto max-w-[1600px] px-5 sm:px-8 py-8`,
-              children: (0, D.jsxs)(`div`, {
-                className: `grid gap-4 bg-acid p-5 sm:p-8 sm:grid-cols-[auto_1fr] sm:items-start sm:gap-8`,
-                children: [
-                  (0, D.jsx)(`span`, {
-                    className: `font-mono text-[12px] uppercase tracking-[0.18em]`,
-                    children: `Важно`,
-                  }),
-                  (0, D.jsx)(`p`, {
-                    className: `max-w-4xl text-[15px] leading-[1.5] sm:text-[16px]`,
-                    children: `Это предварительная редакция. Перед публикацией необходимо добавить юридическое наименование, адрес и подтверждённые контактные данные Оператора.`,
-                  }),
-                ],
-              }),
             }),
           }),
           (0, D.jsx)(`section`, {
@@ -2951,6 +2092,15 @@ function Re() {
                                 (0, D.jsx)(`p`, { children: e }, e),
                               ),
                             }),
+                            e.id === `cookies` && (0, D.jsxs)(`div`, {
+                              className: `mt-6 flex flex-wrap items-center gap-5 text-[14px]`,
+                              children: [
+                                (0, D.jsx)(`button`, { type: `button`, "data-cookie-settings": true,
+                                  className: `rounded-full border border-line px-5 py-3 font-semibold hover:border-ink`, children: `Настройки cookie` }),
+                                (0, D.jsx)(`a`, { href: `https://yandex.ru/support/metrica/ru/general/cookie-usage`, target: `_blank`, rel: `noopener noreferrer`,
+                                  className: `underline underline-offset-4`, children: `Какие cookie использует Метрика` }),
+                              ],
+                            }),
                             e.items &&
                               (0, D.jsx)(`ul`, {
                                 className: `mt-8 grid max-w-4xl gap-px border border-line bg-line sm:grid-cols-2`,
@@ -2988,10 +2138,10 @@ function Re() {
                           children: `Напишите нам, если хотите уточнить или удалить свои данные`,
                         }),
                         (0, D.jsxs)(`a`, {
-                          href: `mailto:hello@tfm.ru`,
+                          href: `mailto:461754@mail.ru`,
                           className: `arrow-link mt-8 inline-flex items-center gap-3 border-b-2 border-acid pb-1 font-display text-[14px] uppercase sm:text-[16px]`,
                           children: [
-                            `hello@tfm.ru `,
+                            `461754@mail.ru `,
                             (0, D.jsx)(j, {
                               className: `arrow-link-icon h-4 w-4`,
                             }),
@@ -3158,6 +2308,7 @@ var ze = [
   },
   qe = (e) => e.replace(/[^A-Za-zА-Яа-яЁё\s'’-]/g, ``).replace(/\s{2,}/g, ` `)
 function Je({ open: e, onClose: t }) {
+  const request = useLeadRequest()
   let [n, r] = (0, E.useState)(0),
     [i, a] = (0, E.useState)(Be),
     [o, s] = (0, E.useState)(`RU`),
@@ -3203,7 +2354,7 @@ function Je({ open: e, onClose: t }) {
       n < 3
         ? i[ze[n].key].length > 0
         : n === 3
-          ? Number(i.quantity) > 0
+          ? Number(i.quantity) >= 10
           : n === 4
             ? He(i.deadline)
             : !0,
@@ -3474,7 +2625,7 @@ function Je({ open: e, onClose: t }) {
                                   }),
                                   (0, D.jsx)(`p`, {
                                     className: `mt-2 text-[14px] text-ash`,
-                                    children: `Укажите примерное количество. Точный тираж можно уточнить с менеджером.`,
+                                    children: `Минимальный тираж — 10 штук. Укажите примерное количество, детали уточним с менеджером.`,
                                   }),
                                   (0, D.jsxs)(`label`, {
                                     className: `mt-7 block w-full min-w-0 max-w-xl`,
@@ -3489,7 +2640,7 @@ function Je({ open: e, onClose: t }) {
                                           (0, D.jsx)(`input`, {
                                             autoFocus: !0,
                                             required: !0,
-                                            min: `1`,
+                                            min: `10`,
                                             inputMode: `numeric`,
                                             type: `number`,
                                             value: i.quantity,
@@ -3602,9 +2753,12 @@ function Je({ open: e, onClose: t }) {
                               (0, D.jsxs)(`form`, {
                                 id: `quiz-contact-form`,
                                 onSubmit: (e) => {
-                                  e.preventDefault(), l(!0)
+                                  e.preventDefault()
+                                  request.submit(e.currentTarget, 'quiz', { ...i, phone: `${h.dial} ${i.phone}` }, () => l(!0))
                                 },
                                 children: [
+                                  (0, D.jsx)(`input`, { name: `website`, tabIndex: -1, autoComplete: `off`, className: `hidden`, "aria-hidden": true }),
+                                  request.error && (0, D.jsx)(`p`, { role: `alert`, className: `mb-4 text-[14px] text-red-700`, children: request.error }),
                                   (0, D.jsx)(`h3`, {
                                     className: `font-display text-[1.125rem] uppercase leading-tight sm:text-[1.4rem]`,
                                     children: `Куда отправить предложение?`,
@@ -3758,6 +2912,7 @@ function Je({ open: e, onClose: t }) {
                                       (0, D.jsx)(`input`, {
                                         required: !0,
                                         type: `checkbox`,
+                                        name: `consent`,
                                         className: `mt-0.5 h-4 w-4 shrink-0 accent-[#0b0b0b]`,
                                       }),
                                       (0, D.jsxs)(`span`, {
@@ -3863,8 +3018,9 @@ function Je({ open: e, onClose: t }) {
                       : (0, D.jsx)(M, {
                           type: `submit`,
                           form: `quiz-contact-form`,
+                          disabled: request.pending,
                           className: `quiz-nav-button justify-center`,
-                          children: `Отправить`,
+                          children: request.pending ? `Отправляем…` : `Отправить`,
                         }),
                   ],
                 }),
@@ -3953,10 +3109,10 @@ function Ze() {
             : o
               ? (u = (0, D.jsx)(Ae, {}))
               : c
-                ? (u = (0, D.jsx)(Ne, {}))
+                ? (u = (0, D.jsx)(Me, {}))
                 : s && (u = (0, D.jsx)(Me, {})),
     (0, D.jsxs)(D.Fragment, {
-      children: [u, (0, D.jsx)(Je, { open: e, onClose: n })],
+      children: [u, (0, D.jsx)(Je, { open: e, onClose: n }), (0, D.jsx)(CookieNotice, { hidden: e })],
     })
   )
 }

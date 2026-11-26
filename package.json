@@ -12,7 +12,7 @@
     "build": "node scripts/build.mjs",
     "admin:start": "node server/admin.mjs",
     "check": "tsc --noEmit",
-    "test": "node --test tests/blog-admin.test.mjs",
+    "test": "node --test tests/blog-admin.test.mjs tests/leads.test.mjs tests/cookie-preferences.test.mjs tests/recovery.test.mjs",
     "preview": "vite preview --open",
     "format": "oxfmt"
   },
@@ -23,6 +23,7 @@
     "@tiptap/extension-text-style": "^3.31.4",
     "@tiptap/pm": "^3.31.4",
     "@tiptap/starter-kit": "^3.31.4",
+    "nodemailer": "^10.1.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

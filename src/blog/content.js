@@ -5,6 +5,7 @@ export const alignments = ['left', 'center', 'right', 'justify'];
 export function isImageURL(value) {
   if (typeof value !== 'string' || value.length > 2000) return false;
   if (/^\/blog\/uploads\/[a-f0-9-]+\.(webp|jpg|png)$/.test(value)) return true;
+  if (/^\/media\/factory\/[a-z0-9-]+\.webp$/.test(value)) return true;
   try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password; }
   catch { return false; }
 }

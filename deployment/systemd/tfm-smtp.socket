@@ -1,0 +1,9 @@
+[Unit]
+Description=Local TLS passthrough for TFM outgoing mail
+
+[Socket]
+ListenStream=127.0.0.1:8465
+NoDelay=true
+
+[Install]
+WantedBy=sockets.target
